@@ -133,7 +133,7 @@ window.addEventListener('error',function(ev){ var m=(ev&&ev.message)||'script er
   var EXEC=(/\.netlify\.app$/.test(location.hostname)||location.hostname==='localhost')?'/api':'https://violin-studio-joelle.netlify.app/api'; window.STUDIO_MEDIA=EXEC.replace(/\/api$/,'')+'/media/';
   if(window.STUDIO_EXEC) EXEC=window.STUDIO_EXEC;   // tests only
   var Q=(location.search&&location.search.length>1)?location.search:'';
-  try{ if(/[?&][sft]=/.test(Q)) localStorage.setItem('practiceQ',Q); else Q=localStorage.getItem('practiceQ')||''; }catch(e){}   // home-screen icons lose the query
+  try{ if(/[?&][sft]=/.test(Q)){ localStorage.setItem('practiceQ',Q); if(/[?&]t=/.test(Q)) localStorage.setItem('practiceTQ',Q); } else Q=localStorage.getItem('practiceTQ')||localStorage.getItem('practiceQ')||''; }catch(e){}   // home-screen icons lose the query; v8.7.1: plain opens prefer the teacher link
   var P=new URLSearchParams(Q), tok=String(P.get('t')||P.get('f')||P.get('s')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,64);
   window.BOOT={token:tok,code:'',core:''};
   /* v8.5: cached-first. The last answers for this link are kept in localStorage (per build), shown at once, then refreshed. */
